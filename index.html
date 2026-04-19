@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>最強のタンパク質コスパ計算機</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #e74c3c;
+            font-size: 24px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .adjust-buttons {
+            display: flex;
+            gap: 5px;
+            margin-top: 5px;
+        }
+        .adjust-btn {
+            flex: 1;
+            padding: 8px 0;
+            font-size: 14px;
+            background-color: #ecf0f1;
+            color: #2c3e50;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .adjust-btn:hover {
+            background-color: #bdc3c7;
+        }
+        .main-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .main-btn:hover {
+            background-color: #c0392b;
+        }
+        #result-area {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #fff3f3;
+            border: 2px solid #e74c3c;
+            border-radius: 5px;
+            display: none;
+        }
+        .cost-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .message {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            color: #e67e22;
+        }
+        .save-btn {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        .save-btn:hover {
+            background-color: #2ecc71;
+        }
+        #stats-area {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            text-align: left;
+        }
+        #stats-area h2 {
+            font-size: 18px;
+            margin-top: 0;
+            color: #2c3e50;
+            border-bottom: 2px solid #bdc3c7;
+            padding-bottom: 5px;
+        }
+        .stats-item {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        .reset-btn {
+            background-color: #7f8c8d;
+            color: white;
+            border: none;
+            padding: 8px 10px;
+            font-size: 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        /* アフィリエイトボタンのデザイン */
+        .affiliate-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed #bdc3c7;
+        }
+        .affiliate-text {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+        .affiliate-btn {
+            display: block;
+            background-color: #f39c12;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .affiliate-btn:hover {
+            background-color: #d68910;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>💪 タンパク質<br>コスパ計算機</h1>
+
+    <div class="input-group">
+        <label for="price">商品の値段（円）</label>
+        <input type="number" id="price" placeholder="例: 150" step="10">
+        <div class="adjust-buttons">
+            <button class="adjust-btn" onclick="adjustPrice(-1)">-1</button>
+            <button class="adjust-btn" onclick="adjustPrice(1)">+1</button>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label for="protein">タンパク質の量（g）</label>
+        <input type="number" id="protein" placeholder="例: 15.5" step="10">
+        <div class="adjust-buttons">
+            <button class="adjust-btn" onclick="adjustProtein(-1)">-1</button>
+            <button class="adjust-btn" onclick="adjustProtein(-0.1)">-0.1</button>
+            <button class="adjust-btn" onclick="adjustProtein(0.1)">+0.1</button>
+            <button class="adjust-btn" onclick="adjustProtein(1)">+1</button>
+        </div>
+    </div>
+
+    <button class="main-btn" onclick="calculate()">コスパを計算する！</button>
+
+    <div id="result-area">
+        <p>タンパク質1gあたり...</p>
+        <div class="cost-number">約 <span id="cost">0</span> 円</div>
+        <div class="message" id="message"></div>
+        <button class="save-btn" onclick="saveData()">📝 この記録を保存する</button>
+        
+        <div class="affiliate-section">
+            <div class="affiliate-text">💡 迷ったらコレ！管理人おすすめ</div>
+            <a href="https://www.amazon.co.jp/s?k=%E3%83%97%E3%83%AD%E3%83%86%E3%82%A4%E3%83%B3+1kg+-%E3%82%BD%E3%82%A4&s=price-asc-rank" target="_blank" class="affiliate-btn">🛒 Amazonで高コスパプロテインを見る</a>
+        </div>
+    </div>
+
+    <div id="stats-area">
+        <h2>📊 あなたの累計データ</h2>
+        <div class="stats-item">累計購入額：<span id="total-price">0</span> 円</div>
+        <div class="stats-item">累計タンパク質：<span id="total-protein">0</span> g</div>
+        <div class="stats-item"><strong>平均コスパ：<span id="avg-cost">0</span> 円/g</strong></div>
+        <button class="reset-btn" onclick="resetData()">データをリセット</button>
+    </div>
+</div>
+
+<script>
+    let currentPrice = 0;
+    let currentProtein = 0;
+
+    window.onload = function() {
+        updateStatsDisplay();
+    };
+
+    function adjustPrice(amount) {
+        let priceInput = document.getElementById('price');
+        let currentVal = parseInt(priceInput.value) || 0;
+        let newVal = currentVal + amount;
+        if (newVal < 0) newVal = 0;
+        priceInput.value = newVal;
+    }
+
+    function adjustProtein(amount) {
+        let proteinInput = document.getElementById('protein');
+        let currentVal = parseFloat(proteinInput.value) || 0;
+        let newVal = currentVal + amount;
+        if (newVal < 0) newVal = 0;
+        proteinInput.value = Math.round(newVal * 10) / 10;
+    }
+
+    function calculate() {
+        currentPrice = parseFloat(document.getElementById('price').value);
+        currentProtein = parseFloat(document.getElementById('protein').value);
+
+        if (!currentPrice || !currentProtein || currentPrice <= 0 || currentProtein <= 0) {
+            alert("正しい数字を入力してください！");
+            return;
+        }
+
+        let costPerGram = currentPrice / currentProtein;
+        costPerGram = Math.round(costPerGram * 10) / 10;
+
+        let messageText = "";
+        if (costPerGram <= 3) {
+            messageText = "🔥 神コスパ！今すぐ買いだめ推奨！";
+        } else if (costPerGram <= 5) {
+            messageText = "✨ 優秀！日常使いにぴったりです。";
+        } else if (costPerGram <= 8) {
+            messageText = "😐 普通。まあ悪くはないレベル。";
+        } else {
+            messageText = "💸 割高かも…？お金持ち専用ですね。";
+        }
+
+        document.getElementById('cost').innerText = costPerGram;
+        document.getElementById('message').innerText = messageText;
+        document.getElementById('result-area').style.display = 'block';
+    }
+
+    function saveData() {
+        let storedPrice = parseFloat(localStorage.getItem('totalPrice')) || 0;
+        let storedProtein = parseFloat(localStorage.getItem('totalProtein')) || 0;
+
+        let newTotalPrice = storedPrice + currentPrice;
+        let newTotalProtein = storedProtein + currentProtein;
+
+        localStorage.setItem('totalPrice', newTotalPrice);
+        localStorage.setItem('totalProtein', newTotalProtein);
+
+        alert("記録を保存しました！");
+        updateStatsDisplay();
+    }
+
+    function updateStatsDisplay() {
+        let storedPrice = parseFloat(localStorage.getItem('totalPrice')) || 0;
+        let storedProtein = parseFloat(localStorage.getItem('totalProtein')) || 0;
+        
+        let avgCost = 0;
+        if (storedProtein > 0) {
+            avgCost = storedPrice / storedProtein;
+            avgCost = Math.round(avgCost * 10) / 10;
+        }
+
+        document.getElementById('total-price').innerText = storedPrice;
+        document.getElementById('total-protein').innerText = Math.round(storedProtein * 10) / 10;
+        document.getElementById('avg-cost').innerText = avgCost;
+    }
+
+    function resetData() {
+        if(confirm("本当にデータをリセットしますか？")) {
+            localStorage.removeItem('totalPrice');
+            localStorage.removeItem('totalProtein');
+            updateStatsDisplay();
+            alert("リセットしました。");
+        }
+    }
+</script>
+
+</body>
+</html>
